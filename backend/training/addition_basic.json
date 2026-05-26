@@ -1,0 +1,76 @@
+{
+  "heuristic": "addition_basic",
+  "description": "Simple one-step addition / part-whole. Two or more known parts are combined into a total, OR a 'before' amount is reconstructed by adding back what was removed. Covers the 'Stall N sold 40' and 'red box / blue box' style from the textbook where you ADD to find the original (at first) amount.",
+  "match_keywords": ["altogether", "in total", "in all", "combined", "at first", "had at first", "before", "originally", "how many were there", "sum"],
+  "match_rule": "Use for single-step problems where parts are joined into a whole, or where an original amount is found by adding back a quantity that was sold/removed/taken out.",
+  "examples": [
+    {
+      "question": "Stall M had 324 durians. After Stall N sold 40 durians, it had the same number of durians as Stall M. How many durians did Stall N have at first?",
+      "gold_output": {
+        "given": [
+          { "fact": "Durians Stall M had", "value": "324" },
+          { "fact": "Durians Stall N sold", "value": "40" }
+        ],
+        "missing": ["The durians Stall N had after selling, which equals Stall M's 324"],
+        "missing_options": [
+          "The durians Stall N had after selling, which equals Stall M's 324",
+          "The total durians both stalls sold",
+          "The durians Stall M bought"
+        ],
+        "finding": "How many durians Stall N had at first",
+        "finding_options": [
+          "How many durians Stall N had at first",
+          "How many durians Stall M had at first",
+          "How many durians were sold altogether"
+        ],
+        "operation_needed": ["addition"],
+        "workflow": [
+          { "step": 1, "operation": "add", "expression": "324 + 40", "explanation": "After selling 40, Stall N matched Stall M's 324, so add the 40 back to find the starting amount.", "result": "364" }
+        ],
+        "final_answer": "364 durians",
+        "bar_model": {
+          "bars": [
+            { "label": "Stall M", "segments": [{ "value": "324", "is_empty": false }] },
+            { "label": "Stall N (at first)", "segments": [{ "value": "324", "is_empty": false }, { "value": "40", "is_empty": true }] }
+          ],
+          "comparison": { "target_bar_index": 1, "target_segment_indices": [0, 1], "value": "364" },
+          "solution": { "label": "Stall N durians at first", "expression": "324 + 40", "result": "364", "answer_sentence": "Stall N had 364 durians at first." }
+        }
+      }
+    },
+    {
+      "question": "In a red box there were 458 toothpicks. After taking out 44 toothpicks from a blue box, it had the same number of toothpicks as the red box. How many toothpicks were in the blue box at first?",
+      "gold_output": {
+        "given": [
+          { "fact": "Toothpicks in the red box", "value": "458" },
+          { "fact": "Toothpicks taken out of the blue box", "value": "44" }
+        ],
+        "missing": ["The toothpicks left in the blue box, which equals the red box's 458"],
+        "missing_options": [
+          "The toothpicks left in the blue box, which equals the red box's 458",
+          "The total toothpicks in both boxes",
+          "The toothpicks added to the red box"
+        ],
+        "finding": "How many toothpicks were in the blue box at first",
+        "finding_options": [
+          "How many toothpicks were in the blue box at first",
+          "How many toothpicks were in the red box at first",
+          "How many toothpicks were taken out altogether"
+        ],
+        "operation_needed": ["addition"],
+        "workflow": [
+          { "step": 1, "operation": "add", "expression": "458 + 44", "explanation": "After removing 44 the blue box matched the red box's 458, so add the 44 back.", "result": "502" }
+        ],
+        "final_answer": "502 toothpicks",
+        "bar_model": {
+          "bars": [
+            { "label": "Red box", "segments": [{ "value": "458", "is_empty": false }] },
+            { "label": "Blue box (at first)", "segments": [{ "value": "458", "is_empty": false }, { "value": "44", "is_empty": true }] }
+          ],
+          "comparison": { "target_bar_index": 1, "target_segment_indices": [0, 1], "value": "502" },
+          "solution": { "label": "Blue box toothpicks at first", "expression": "458 + 44", "result": "502", "answer_sentence": "There were 502 toothpicks in the blue box at first." }
+        }
+      }
+    }
+  ]
+}

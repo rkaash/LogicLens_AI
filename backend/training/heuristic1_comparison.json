@@ -1,0 +1,78 @@
+{
+  "heuristic": "heuristic1_comparison",
+  "description": "Three people/items. Two are compared to a common base person/item using 'more than' or 'fewer/less than'. Find how many more/fewer one has than another. Bars stack from a shared base segment; the +/- amounts are blank drop-zones. This matches Heuristic 1 in the textbook (Calvin/Baoli/Ali).",
+  "match_keywords": ["more than", "fewer than", "less than", "more pins", "fewer pins", "more cookies", "fewer cookies", "more books", "more pages", "more apples", "fewer marbles"],
+  "match_rule": "Use this when the question names THREE entities, where entity A and entity C are each compared to a common middle entity B, and the goal is the difference between A and C (NOT a chained comparison).",
+  "examples": [
+    {
+      "question": "Calvin has 35 more pins than Baoli. Ali has 25 fewer pins than Baoli. How many more pins does Calvin have than Ali?",
+      "gold_output": {
+        "given": [
+          { "fact": "Calvin's extra pins compared to Baoli", "value": "35" },
+          { "fact": "Ali's fewer pins compared to Baoli", "value": "25" }
+        ],
+        "missing": ["The difference in pins between Baoli and Ali, then between Baoli and Calvin"],
+        "missing_options": [
+          "The difference in pins between Baoli and Ali, then between Baoli and Calvin",
+          "The total number of pins Baoli has",
+          "The number of pins Ali gives to Calvin"
+        ],
+        "finding": "How many more pins Calvin has than Ali",
+        "finding_options": [
+          "How many more pins Calvin has than Ali",
+          "How many pins Baoli has in total",
+          "How many fewer pins Ali has than Baoli"
+        ],
+        "operation_needed": ["addition"],
+        "workflow": [
+          { "step": 1, "operation": "add", "expression": "25 + 35", "explanation": "Ali is 25 below Baoli and Calvin is 35 above Baoli, so add the two gaps to compare Calvin with Ali.", "result": "60" }
+        ],
+        "final_answer": "60 pins",
+        "bar_model": {
+          "bars": [
+            { "label": "Ali", "segments": [{ "value": "Ali's pins", "is_empty": false }] },
+            { "label": "Baoli", "segments": [{ "value": "Ali's pins", "is_empty": false }, { "value": "25", "is_empty": true }] },
+            { "label": "Calvin", "segments": [{ "value": "Ali's pins", "is_empty": false }, { "value": "25", "is_empty": true }, { "value": "35", "is_empty": true }] }
+          ],
+          "comparison": { "target_bar_index": 2, "target_segment_indices": [1, 2], "value": "60" },
+          "solution": { "label": "Calvin's extra pins than Ali", "expression": "25 + 35", "result": "60", "answer_sentence": "Calvin has 60 more pins than Ali." }
+        }
+      }
+    },
+    {
+      "question": "Mrs Tan baked 62 more cookies than Mrs Lim. Mrs Foo baked 15 fewer cookies than Mrs Lim. How many more cookies did Mrs Tan bake than Mrs Foo?",
+      "gold_output": {
+        "given": [
+          { "fact": "Mrs Tan's extra cookies compared to Mrs Lim", "value": "62" },
+          { "fact": "Mrs Foo's fewer cookies compared to Mrs Lim", "value": "15" }
+        ],
+        "missing": ["The gap from Mrs Foo up to Mrs Lim, plus the gap from Mrs Lim up to Mrs Tan"],
+        "missing_options": [
+          "The gap from Mrs Foo up to Mrs Lim, plus the gap from Mrs Lim up to Mrs Tan",
+          "The total cookies Mrs Lim baked",
+          "The cookies Mrs Tan gave to Mrs Foo"
+        ],
+        "finding": "How many more cookies Mrs Tan baked than Mrs Foo",
+        "finding_options": [
+          "How many more cookies Mrs Tan baked than Mrs Foo",
+          "How many cookies Mrs Lim baked",
+          "How many fewer cookies Mrs Foo baked than Mrs Lim"
+        ],
+        "operation_needed": ["addition"],
+        "workflow": [
+          { "step": 1, "operation": "add", "expression": "15 + 62", "explanation": "Mrs Foo is 15 below Mrs Lim and Mrs Tan is 62 above Mrs Lim, so add both gaps.", "result": "77" }
+        ],
+        "final_answer": "77 cookies",
+        "bar_model": {
+          "bars": [
+            { "label": "Mrs Foo", "segments": [{ "value": "Mrs Foo's cookies", "is_empty": false }] },
+            { "label": "Mrs Lim", "segments": [{ "value": "Mrs Foo's cookies", "is_empty": false }, { "value": "15", "is_empty": true }] },
+            { "label": "Mrs Tan", "segments": [{ "value": "Mrs Foo's cookies", "is_empty": false }, { "value": "15", "is_empty": true }, { "value": "62", "is_empty": true }] }
+          ],
+          "comparison": { "target_bar_index": 2, "target_segment_indices": [1, 2], "value": "77" },
+          "solution": { "label": "Mrs Tan's extra cookies than Mrs Foo", "expression": "15 + 62", "result": "77", "answer_sentence": "Mrs Tan baked 77 more cookies than Mrs Foo." }
+        }
+      }
+    }
+  ]
+}

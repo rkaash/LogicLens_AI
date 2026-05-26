@@ -1,0 +1,77 @@
+{
+  "heuristic": "subtraction_basic",
+  "description": "Simple one-step subtraction. A whole is given and one part is removed (take-away), or a direct difference between two known totals is asked. Covers the 'Shop G must sell' style from the textbook.",
+  "match_keywords": ["how many left", "left", "remain", "gave away", "sold", "lost", "fewer", "difference", "how many more must sell", "take away", "spent"],
+  "match_rule": "Use for single-step problems where one quantity is taken from a known total, or where the question asks the direct difference between two given totals.",
+  "examples": [
+    {
+      "question": "Shop F has 234 dresses. Shop G has 386 dresses. How many dresses must Shop G sell so that both shops have the same number of dresses?",
+      "gold_output": {
+        "given": [
+          { "fact": "Dresses Shop F has", "value": "234" },
+          { "fact": "Dresses Shop G has", "value": "386" }
+        ],
+        "missing": ["The gap between Shop G's 386 dresses and Shop F's 234 dresses"],
+        "missing_options": [
+          "The gap between Shop G's 386 dresses and Shop F's 234 dresses",
+          "The total dresses both shops have together",
+          "The dresses Shop F must buy"
+        ],
+        "finding": "How many dresses Shop G must sell to match Shop F",
+        "finding_options": [
+          "How many dresses Shop G must sell to match Shop F",
+          "How many dresses both shops have together",
+          "How many dresses Shop F must sell"
+        ],
+        "operation_needed": ["subtraction"],
+        "workflow": [
+          { "step": 1, "operation": "subtract", "expression": "386 - 234", "explanation": "Subtract Shop F's dresses from Shop G's dresses to find how many Shop G must sell.", "result": "152" }
+        ],
+        "final_answer": "152 dresses",
+        "bar_model": {
+          "bars": [
+            { "label": "Shop F", "segments": [{ "value": "234", "is_empty": false }] },
+            { "label": "Shop G", "segments": [{ "value": "234", "is_empty": false }, { "value": "152", "is_empty": true }] }
+          ],
+          "comparison": { "target_bar_index": 1, "target_segment_indices": [1], "value": "152" },
+          "solution": { "label": "Dresses Shop G must sell", "expression": "386 - 234", "result": "152", "answer_sentence": "Shop G must sell 152 dresses." }
+        }
+      }
+    },
+    {
+      "question": "Fiona has 72 more apples than pears. She also has 135 more oranges than pears. How many more oranges than apples does she have?",
+      "gold_output": {
+        "given": [
+          { "fact": "Fiona's extra apples compared to pears", "value": "72" },
+          { "fact": "Fiona's extra oranges compared to pears", "value": "135" }
+        ],
+        "missing": ["The difference between the apple-gap (72) and the orange-gap (135) above pears"],
+        "missing_options": [
+          "The difference between the apple-gap (72) and the orange-gap (135) above pears",
+          "The total number of fruits Fiona has",
+          "The number of pears Fiona has"
+        ],
+        "finding": "How many more oranges than apples Fiona has",
+        "finding_options": [
+          "How many more oranges than apples Fiona has",
+          "How many pears Fiona has",
+          "How many fruits Fiona has altogether"
+        ],
+        "operation_needed": ["subtraction"],
+        "workflow": [
+          { "step": 1, "operation": "subtract", "expression": "135 - 72", "explanation": "Both apples and oranges are measured from pears, so subtract the smaller gap from the larger gap.", "result": "63" }
+        ],
+        "final_answer": "63 oranges",
+        "bar_model": {
+          "bars": [
+            { "label": "Pears", "segments": [{ "value": "Pears", "is_empty": false }] },
+            { "label": "Apples", "segments": [{ "value": "Pears", "is_empty": false }, { "value": "72", "is_empty": true }] },
+            { "label": "Oranges", "segments": [{ "value": "Pears", "is_empty": false }, { "value": "72", "is_empty": true }, { "value": "63", "is_empty": true }] }
+          ],
+          "comparison": { "target_bar_index": 2, "target_segment_indices": [2], "value": "63" },
+          "solution": { "label": "Extra oranges than apples", "expression": "135 - 72", "result": "63", "answer_sentence": "Fiona has 63 more oranges than apples." }
+        }
+      }
+    }
+  ]
+}

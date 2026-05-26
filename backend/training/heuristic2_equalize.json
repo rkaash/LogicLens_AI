@@ -1,0 +1,76 @@
+{
+  "heuristic": "heuristic2_equalize",
+  "description": "Two people/items each have a known total. Find how many MORE one must get (buy/add) to have the SAME number as the other. Both bars show full totals; the answer is the gap between them. This matches Heuristic 2 in the textbook (Sumei/sister).",
+  "match_keywords": ["same number", "same as", "how many more", "must buy", "must get", "so that she has the same", "so that both", "the same number of"],
+  "match_rule": "Use this when EXACTLY TWO entities are given concrete totals and the question asks how many more items one must obtain to equal the other.",
+  "examples": [
+    {
+      "question": "Sumei has 40 cookies. Her sister has 98 cookies. How many cookies must Sumei buy so that she has the same number of cookies as her sister?",
+      "gold_output": {
+        "given": [
+          { "fact": "Cookies Sumei has now", "value": "40" },
+          { "fact": "Cookies her sister has", "value": "98" }
+        ],
+        "missing": ["The gap between Sumei's 40 cookies and her sister's 98 cookies"],
+        "missing_options": [
+          "The gap between Sumei's 40 cookies and her sister's 98 cookies",
+          "The total cookies the two sisters have together",
+          "The number of cookies the sister must give away"
+        ],
+        "finding": "How many cookies Sumei must buy to match her sister",
+        "finding_options": [
+          "How many cookies Sumei must buy to match her sister",
+          "How many cookies they have altogether",
+          "How many cookies the sister has more than double"
+        ],
+        "operation_needed": ["subtraction"],
+        "workflow": [
+          { "step": 1, "operation": "subtract", "expression": "98 - 40", "explanation": "Take Sumei's amount away from her sister's amount to find the missing gap.", "result": "58" }
+        ],
+        "final_answer": "58 cookies",
+        "bar_model": {
+          "bars": [
+            { "label": "Sumei", "segments": [{ "value": "40", "is_empty": false }] },
+            { "label": "Sister", "segments": [{ "value": "40", "is_empty": false }, { "value": "58", "is_empty": true }] }
+          ],
+          "comparison": { "target_bar_index": 1, "target_segment_indices": [1], "value": "58" },
+          "solution": { "label": "Cookies Sumei must buy", "expression": "98 - 40", "result": "58", "answer_sentence": "Sumei must buy 58 cookies." }
+        }
+      }
+    },
+    {
+      "question": "Grace has 87 books. Helen has 135 books. How many more books must Grace buy so that she will have the same number of books as Helen?",
+      "gold_output": {
+        "given": [
+          { "fact": "Books Grace has now", "value": "87" },
+          { "fact": "Books Helen has", "value": "135" }
+        ],
+        "missing": ["The gap between Grace's 87 books and Helen's 135 books"],
+        "missing_options": [
+          "The gap between Grace's 87 books and Helen's 135 books",
+          "The total books Grace and Helen have together",
+          "The number of books Helen must give away"
+        ],
+        "finding": "How many more books Grace must buy to match Helen",
+        "finding_options": [
+          "How many more books Grace must buy to match Helen",
+          "How many books they have altogether",
+          "How many books Helen read"
+        ],
+        "operation_needed": ["subtraction"],
+        "workflow": [
+          { "step": 1, "operation": "subtract", "expression": "135 - 87", "explanation": "Subtract Grace's books from Helen's books to find how many more Grace needs.", "result": "48" }
+        ],
+        "final_answer": "48 books",
+        "bar_model": {
+          "bars": [
+            { "label": "Grace", "segments": [{ "value": "87", "is_empty": false }] },
+            { "label": "Helen", "segments": [{ "value": "87", "is_empty": false }, { "value": "48", "is_empty": true }] }
+          ],
+          "comparison": { "target_bar_index": 1, "target_segment_indices": [1], "value": "48" },
+          "solution": { "label": "Books Grace must buy", "expression": "135 - 87", "result": "48", "answer_sentence": "Grace must buy 48 books." }
+        }
+      }
+    }
+  ]
+}

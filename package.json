@@ -1,0 +1,10 @@
+{
+  "name": "logiclens-ai-root",
+  "version": "1.0.0",
+  "description": "Root package manager for LogicLens AI",
+  "scripts": {
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "flutter run -d chrome",
+    "dev": "npx concurrently \"npm run dev:backend\" \"npm run dev:frontend\""
+  }
+}

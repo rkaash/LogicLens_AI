@@ -1,0 +1,82 @@
+{
+  "heuristic": "heuristic3_chained",
+  "description": "Three entities in a chain. Entity 1 has a known total. Entity 2 is compared to Entity 1. Entity 3 is compared to Entity 2 (NOT to entity 1). Find Entity 3's amount. This is a two-step problem and matches Heuristic 3 in the textbook (Ali/Bryan/Colin).",
+  "match_keywords": ["more than", "fewer than", "less than", "has 635", "ice cream sticks", "more beads", "more seats", "fewer stamps", "fewer boxes"],
+  "match_rule": "Use this when entity 1 has a CONCRETE total, entity 2 is described relative to entity 1, and entity 3 is described relative to entity 2. The chain runs 1 -> 2 -> 3. Solve in two steps: first find entity 2, then find entity 3.",
+  "examples": [
+    {
+      "question": "Ali has 635 ice cream sticks. He has 310 more ice cream sticks than Bryan. Colin has 142 more ice cream sticks than Bryan. How many ice cream sticks does Colin have?",
+      "gold_output": {
+        "given": [
+          { "fact": "Ice cream sticks Ali has", "value": "635" },
+          { "fact": "Ali's extra sticks compared to Bryan", "value": "310" },
+          { "fact": "Colin's extra sticks compared to Bryan", "value": "142" }
+        ],
+        "missing": ["How many ice cream sticks Bryan has (Ali minus 310)"],
+        "missing_options": [
+          "How many ice cream sticks Bryan has (Ali minus 310)",
+          "How many ice cream sticks Ali and Colin have together",
+          "How many sticks Ali gave to Bryan"
+        ],
+        "finding": "How many ice cream sticks Colin has",
+        "finding_options": [
+          "How many ice cream sticks Colin has",
+          "How many ice cream sticks Bryan has",
+          "How many more sticks Ali has than Colin"
+        ],
+        "operation_needed": ["subtraction", "addition"],
+        "workflow": [
+          { "step": 1, "operation": "subtract", "expression": "635 - 310", "explanation": "Ali has 310 more than Bryan, so subtract to find Bryan's amount first.", "result": "325" },
+          { "step": 2, "operation": "add", "expression": "325 + 142", "explanation": "Colin has 142 more than Bryan, so add 142 to Bryan's amount.", "result": "467" }
+        ],
+        "final_answer": "467 ice cream sticks",
+        "bar_model": {
+          "bars": [
+            { "label": "Bryan", "segments": [{ "value": "Bryan's sticks", "is_empty": false }] },
+            { "label": "Ali", "segments": [{ "value": "Bryan's sticks", "is_empty": false }, { "value": "310", "is_empty": false }] },
+            { "label": "Colin", "segments": [{ "value": "Bryan's sticks", "is_empty": true }, { "value": "142", "is_empty": true }] }
+          ],
+          "comparison": { "target_bar_index": 2, "target_segment_indices": [0, 1], "value": "467" },
+          "solution": { "label": "Colin's ice cream sticks", "expression": "325 + 142", "result": "467", "answer_sentence": "Colin has 467 ice cream sticks." }
+        }
+      }
+    },
+    {
+      "question": "Dolly has 688 beads. She has 156 more beads than Elsie. Fann has 201 more beads than Elsie. How many beads does Fann have?",
+      "gold_output": {
+        "given": [
+          { "fact": "Beads Dolly has", "value": "688" },
+          { "fact": "Dolly's extra beads compared to Elsie", "value": "156" },
+          { "fact": "Fann's extra beads compared to Elsie", "value": "201" }
+        ],
+        "missing": ["How many beads Elsie has (Dolly minus 156)"],
+        "missing_options": [
+          "How many beads Elsie has (Dolly minus 156)",
+          "How many beads Dolly and Fann have together",
+          "How many beads Dolly gave to Fann"
+        ],
+        "finding": "How many beads Fann has",
+        "finding_options": [
+          "How many beads Fann has",
+          "How many beads Elsie has",
+          "How many more beads Dolly has than Fann"
+        ],
+        "operation_needed": ["subtraction", "addition"],
+        "workflow": [
+          { "step": 1, "operation": "subtract", "expression": "688 - 156", "explanation": "Dolly has 156 more than Elsie, so subtract to find Elsie's beads first.", "result": "532" },
+          { "step": 2, "operation": "add", "expression": "532 + 201", "explanation": "Fann has 201 more than Elsie, so add 201 to Elsie's beads.", "result": "733" }
+        ],
+        "final_answer": "733 beads",
+        "bar_model": {
+          "bars": [
+            { "label": "Elsie", "segments": [{ "value": "Elsie's beads", "is_empty": false }] },
+            { "label": "Dolly", "segments": [{ "value": "Elsie's beads", "is_empty": false }, { "value": "156", "is_empty": false }] },
+            { "label": "Fann", "segments": [{ "value": "Elsie's beads", "is_empty": true }, { "value": "201", "is_empty": true }] }
+          ],
+          "comparison": { "target_bar_index": 2, "target_segment_indices": [0, 1], "value": "733" },
+          "solution": { "label": "Fann's beads", "expression": "532 + 201", "result": "733", "answer_sentence": "Fann has 733 beads." }
+        }
+      }
+    }
+  ]
+}
